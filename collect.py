@@ -30,7 +30,7 @@ for m in ("IN", "US"):
             try:
                 d = df[ysym(m, s)].dropna(subset=["Open", "High", "Low", "Close"])
                 if d.empty: raise ValueError("no rows")
-                out = pd.DataFrame({"t": (d.index.tz_convert("UTC").astype("int64") // 10**9).astype(int),
+                out = pd.DataFrame({"t": d.index.tz_convert("UTC").as_unit("s").astype("int64"),
                                     "o": d["Open"].round(2).values, "h": d["High"].round(2).values, "l": d["Low"].round(2).values,
                                     "c": d["Close"].round(2).values, "v": d["Volume"].fillna(0).astype("int64").values})
                 p = Path(f"data/{m}/{s}.csv")
