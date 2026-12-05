@@ -348,6 +348,8 @@ def run(d):
                         "chgPct": round((bars[-1]["c"] / o - 1) * 100, 2), "bars": len(bars),
                         "spark": [round(b["c"], 2) for b in bars]}
         symbols[sym]["tag"] = "watch" if sym in watch_syms else "in play" if sym in in_syms[:maxk] else "news"
+        if sym not in watch_syms and sym not in in_syms[:5]:
+            symbols[sym].pop("spark", None)
         ind = indicators(bars, models)
         for m in models:
             u = uni(m)
