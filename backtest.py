@@ -63,7 +63,7 @@ def run_model(args):
     out = []
     for s, d in keys:
         bars = DATA[s][d]
-        ind = engine.indicators(bars, models)
+        ind = engine.indicators(bars, models + [model])
         for t in engine.simulate(model, s, bars, ind, MKT, SET, {}, mby, True):
             if t["status"] == "closed":
                 out.append((d, s, t["pnl"] / CAP * 100, t["reason"], t["side"]))
@@ -94,9 +94,10 @@ def line(name, s):
 
 
 GRIDS = {
-    "orb": {"range_bars": [1, 2], "tp_pct": [1.0, 1.5, 2.5, 4.0], "max_sl_pct": [0.5, 1.0], "allow_short": [True, False], "max_trades": [1]},
+    "orb": {"range_bars": [1, 2], "tp_pct": [1.5, 4.0, 99], "max_sl_pct": [0.5, 1.0], "allow_short": [True, False], "max_trades": [1],
+            "entry_until": ["10:30", "12:00", "14:30"], "dir_filter": [None, "first_bar"]},
     "vwap_ema": {"fast": [3, 5], "slow": [8, 13], "tp_pct": [1.2, 2.0], "sl_pct": [0.5, 0.8], "max_trades": [1, 2]},
-    "momentum": {"lookback": [1, 2, 4], "thresh_pct": [0.6, 1.0, 1.5], "vol_mult": [1.5, 2.5], "tp_pct": [1.5, 3.0], "sl_pct": [0.5, 0.8]},
+    "momentum": {"lookback": [1, 2, 4], "thresh_pct": [0.6, 1.0, 1.5], "vol_mult": [1.5, 2.5], "tp_pct": [1.5, 99], "sl_pct": [0.5, 0.8], "entry_until": ["11:00", "14:30"]},
     "rsi_revert": {"rsi_n": [7, 14], "lo": [15, 25], "hi": [75, 85], "sl_pct": [0.5, 0.8, 1.2], "max_trades": [1, 2]},
 }
 
@@ -150,7 +151,7 @@ def main():
 
         print("\n== 4. Tuning (chosen on train days, judged on unseen test days)")
         res["tuned"] = {}
-        for sel_name in ("all stocks", "top 10 by relative volume"):
+        for sel_name in ("all stocks", "top 10 by relative volume", "top 5 by relative volume"):
             keys = SEL[sel_name]
             for typ, grid in GRIDS.items():
                 names = list(grid)
@@ -173,7 +174,11 @@ def main():
                 print("   params", {k: c["params"][k] for k in names})
                 print("   " + line("train", a)); print("   " + line("TEST (unseen)", b))
                 res["tuned"][tag] = {"params": {k: c["params"][k] for k in names}, "train": a, "test": b,
-                                     "settings": len(ok), "positiveOnTest": pos_test}
+                                     "settings": len(ok), "positiveOnTest": pos_test,
+                                     "top5": [{"params": {k: x[2]["params"][k] for k in names}, "train_avg": x[0]["avg"], "train_t": x[0]["t"],
+                                               "test_avg": x[1]["avg"], "test_t": x[1]["t"], "test_n": x[1]["n"]} for x in ok[:5]]}
+                for x in ok[1:4]:
+                    print(f"   next: train {x[0]['avg']:+.3f}% (t={x[0]['t']:+.1f}) -> test {x[1]['avg']:+.3f}% n={x[1]['n']} (t={x[1]['t']:+.1f})  {[x[2]['params'][k] for k in names]}")
     Path(f"results_{MKT}.json").write_text(json.dumps(res, indent=1))
 
 

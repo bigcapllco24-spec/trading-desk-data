@@ -3,6 +3,7 @@
 Commands
   python3 -I engine.py gate                 -> JSON {mode, market, date, final}
   python3 -I engine.py urls DIR             -> reads DIR/state.json, prints one fetch URL per symbol
+  python3 -I engine.py prep DIR REPO         -> ranks stocks in play from REPO/data, stages bars, updates state.json
   python3 -I engine.py run DIR              -> reads DIR/state.json + DIR/bars_<SYM>.csv, writes DIR/out.json
 
 Every run replays the whole session from the first bar with today's models and settings, so it is
@@ -225,11 +226,14 @@ def simulate(model, sym, bars, ind, market, settings, news, models_by_id, last_c
                 pos = None
                 continue
         # 3. new signal on this bar's close
-        if pos is None and len(trades) < max_trades and bt <= hm(last_entry):
+        if pos is None and len(trades) < max_trades and bt <= hm(p.get("entry_until", last_entry)):
             if model["type"] == "vote":
                 s = sig_vote(bars, i, p, ind, models_by_id)
             else:
                 s = SIGNALS[model["type"]](bars, i, p, ind)
+            if s and p.get("dir_filter") == "first_bar" and i > 0:
+                if (s > 0) != (bars[0]["c"] > bars[0]["o"]):
+                    s = 0
             if s and nf:
                 need = float(nf.get("min_abs", 0.3))
                 if nscore is None or abs(nscore) < need or (nscore > 0) != (s > 0):
@@ -325,8 +329,15 @@ def run(d):
     models_by_id = {m["id"]: m for m in st["models"]}
     now_ts = int(st.get("now") or time.time())
     issues, symbols, per_model, last_ts = [], {}, {m["id"]: [] for m in models}, []
-    for w in settings["watch"][market]:
-        sym = w["sym"]
+    issues += st.get("prepIssues") or []
+    inplay = st.get("inplay") or []
+    in_syms = [x["sym"] for x in inplay]
+    watch_syms = [w["sym"] for w in settings["watch"][market]]
+    uni = lambda m: m.get("params", {}).get("universe", "watch")
+    maxk = max([int(m["params"].get("top_k", 5)) for m in models if uni(m) == "inplay"] + [0])
+    news_syms = sorted(news) if any(uni(m) == "news" for m in models) else []
+    allsyms = list(dict.fromkeys(watch_syms + in_syms[:maxk] + news_syms))
+    for sym in allsyms:
         bars = load_bars(d, market, date, final, now_ts, issues, sym)
         if not bars:
             continue
@@ -336,8 +347,13 @@ def run(d):
                         "high": round(max(b["h"] for b in bars), 2), "low": round(min(b["l"] for b in bars), 2),
                         "chgPct": round((bars[-1]["c"] / o - 1) * 100, 2), "bars": len(bars),
                         "spark": [round(b["c"], 2) for b in bars]}
+        symbols[sym]["tag"] = "watch" if sym in watch_syms else "in play" if sym in in_syms[:maxk] else "news"
         ind = indicators(bars, models)
         for m in models:
+            u = uni(m)
+            if (u == "watch" and sym not in watch_syms) or (u == "news" and sym not in news and sym not in watch_syms) \
+                    or (u == "inplay" and sym not in in_syms[:int(m["params"].get("top_k", 5))]):
+                continue
             per_model[m["id"]] += simulate(m, sym, bars, ind, market, settings, news, models_by_id, final)
 
     goal = float(settings.get("goalPct", 4))
@@ -361,6 +377,7 @@ def run(d):
         "through": last_bar_end,
         "symbols": symbols, "models": out_models, "issues": issues,
         "capital": settings["capital"][market], "goalPct": goal,
+        "inplay": inplay[:10],
     }
     ops = []
     if symbols:
@@ -393,6 +410,60 @@ def run(d):
         print("ISSUE:", i)
 
 
+def prep(d, repo):
+    """Rank today's 'stocks in play' from the collected data and stage the bars the models need.
+    Rank = first 15-minute bar's volume vs its average over the prior 10 days (known at 09:30)."""
+    import shutil
+    d, repo = Path(d), Path(repo)
+    st = json.loads((d / "state.json").read_text())
+    market, date = st["market"], st["date"]
+    now_ts = int(st.get("now") or time.time())
+    open_m, close_m = hm(SESSION[market][0]), hm(CLOSE[market])
+    rank, latest = [], 0
+    for p in sorted((repo / "data" / market).glob("*.csv")):
+        first, lastc = {}, {}
+        for ln in p.read_text().splitlines()[1:]:
+            c = ln.split(",")
+            t = int(c[0]); dtm = datetime.fromtimestamp(t, TZ[market]); m = dtm.hour * 60 + dtm.minute
+            if m < open_m or m >= close_m:
+                continue
+            day = dtm.date().isoformat()
+            if day not in first:
+                first[day] = (t, float(c[1]), float(c[5]))
+            lastc[day] = float(c[4])
+            if day == date:
+                latest = max(latest, t)
+        days = sorted(first)
+        if date not in first or days.index(date) < 2 or first[date][0] + BAR > now_ts or hm(tstr(first[date][0], market)) != open_m:
+            continue
+        i = days.index(date)
+        hist = [first[x][2] for x in days[max(0, i - 10):i]]
+        av = sum(hist) / len(hist)
+        if av <= 0:
+            continue
+        rank.append({"sym": p.stem, "rvol": round(first[date][2] / av, 2),
+                     "gapPct": round((first[date][1] / lastc[days[i - 1]] - 1) * 100, 2)})
+    rank.sort(key=lambda x: -x["rvol"])
+    st["inplay"] = rank[:15]
+    issues = []
+    if not rank:
+        issues.append(f"no collected data for {date} yet (collector late or market holiday)")
+    elif st.get("final") and hm(tstr(latest, market)) < hm(SESSION[market][2]):
+        st["final"] = False
+        issues.append(f"collected data only through {tstr(latest + BAR, market)}; day not final yet")
+    st["prepIssues"] = issues
+    models = [m for m in st["models"] if m.get("enabled", True) and market in m.get("markets", ["IN", "US"])]
+    maxk = max([int(m.get("params", {}).get("top_k", 5)) for m in models if m.get("params", {}).get("universe") == "inplay"] + [0])
+    need = {w["sym"] for w in st["settings"]["watch"][market]} | {x["sym"] for x in rank[:maxk]} | set(st.get("news") or {})
+    for sym in need:
+        src = repo / "data" / market / f"{sym}.csv"
+        if src.exists():
+            shutil.copy(src, d / f"bars_{sym}.csv")
+            (d / f"bars_{sym}.json").unlink(missing_ok=True)
+    (d / "state.json").write_text(json.dumps(st))
+    print("in play:", [(x["sym"], x["rvol"]) for x in rank[:8]], "| data through", tstr(latest + BAR, market) if latest else "-", "|", issues)
+
+
 def urls(d):
     st = json.loads((Path(d) / "state.json").read_text())
     buster = int(time.time())
@@ -406,6 +477,8 @@ if __name__ == "__main__":
         print(json.dumps(gate()))
     elif cmd == "urls":
         urls(sys.argv[2])
+    elif cmd == "prep":
+        prep(sys.argv[2], sys.argv[3])
     elif cmd == "run":
         run(sys.argv[2])
     else:

@@ -1,24 +1,192 @@
 [
- {"id": "orb15", "name": "Opening range breakout", "type": "orb", "markets": ["IN", "US"], "enabled": true,
-  "params": {"range_bars": 1, "tp_pct": 1.5, "sl_mode": "range", "max_sl_pct": 1.0, "max_trades": 2, "allow_short": true},
-  "note": "Trade the first close outside the first 15-minute range; stop at the other side of the range (max 1%)."},
- {"id": "vwap_trend", "name": "VWAP + EMA trend", "type": "vwap_ema", "markets": ["IN", "US"], "enabled": true,
-  "params": {"fast": 3, "slow": 8, "tp_pct": 1.2, "sl_pct": 0.7, "max_trades": 2, "allow_short": true},
-  "note": "Fast EMA crosses the slow EMA on the same side of VWAP."},
- {"id": "momentum", "name": "Momentum burst", "type": "momentum", "markets": ["IN", "US"], "enabled": true,
-  "params": {"lookback": 2, "thresh_pct": 0.6, "vol_mult": 1.5, "tp_pct": 1.5, "sl_pct": 0.75, "max_trades": 2, "allow_short": true},
-  "note": "30-minute move of 0.6%+ on 1.5x average volume; follow it."},
- {"id": "rsi_revert", "name": "RSI snap-back", "type": "rsi_revert", "markets": ["IN", "US"], "enabled": true,
-  "params": {"rsi_n": 7, "lo": 25, "hi": 75, "tp_mode": "vwap", "sl_pct": 0.8, "max_trades": 2, "allow_short": true},
-  "note": "Fade stretched moves (RSI7 < 25 or > 75); exit when price is back at VWAP."},
- {"id": "news_orb", "name": "News-filtered breakout", "type": "orb", "markets": ["IN", "US"], "enabled": true,
-  "params": {"range_bars": 1, "tp_pct": 1.5, "sl_mode": "range", "max_sl_pct": 1.0, "max_trades": 1, "allow_short": true,
-             "news_filter": {"min_abs": 0.3}},
-  "note": "Opening range breakout, only in the direction of the News agent's score for that stock (|score| >= 0.3)."},
- {"id": "ensemble", "name": "Ensemble vote", "type": "vote", "markets": ["IN", "US"], "enabled": true,
-  "params": {"members": ["orb15", "vwap_trend", "momentum", "rsi_revert"], "min_votes": 2, "tp_pct": 1.5, "sl_pct": 0.75, "max_trades": 2, "allow_short": true},
-  "note": "Enter only when at least 2 of the 4 base models agree on the same bar."},
- {"id": "goal4", "name": "4% goal breakout", "type": "orb", "markets": ["IN", "US"], "enabled": true,
-  "params": {"range_bars": 1, "tp_pct": 4.0, "sl_mode": "range", "max_sl_pct": 1.0, "max_trades": 1, "allow_short": true},
-  "note": "Same breakout, but only takes profit at +4% (your daily goal) or holds to square-off. Shows how often 4% actually happens."}
+ {
+  "id": "orb15",
+  "name": "Opening range breakout",
+  "type": "orb",
+  "markets": [
+   "IN",
+   "US"
+  ],
+  "enabled": true,
+  "params": {
+   "range_bars": 1,
+   "tp_pct": 1.5,
+   "sl_mode": "range",
+   "max_sl_pct": 1.0,
+   "max_trades": 2,
+   "allow_short": true
+  },
+  "note": "Benchmark: the original breakout on your fixed watchlist."
+ },
+ {
+  "id": "vwap_trend",
+  "name": "VWAP + EMA trend",
+  "type": "vwap_ema",
+  "markets": [
+   "IN",
+   "US"
+  ],
+  "enabled": false,
+  "params": {
+   "fast": 3,
+   "slow": 8,
+   "tp_pct": 1.2,
+   "sl_pct": 0.7,
+   "max_trades": 2,
+   "allow_short": true
+  },
+  "note": "Fast EMA crosses the slow EMA on the same side of VWAP."
+ },
+ {
+  "id": "momentum",
+  "name": "Momentum burst",
+  "type": "momentum",
+  "markets": [
+   "IN",
+   "US"
+  ],
+  "enabled": false,
+  "params": {
+   "lookback": 2,
+   "thresh_pct": 0.6,
+   "vol_mult": 1.5,
+   "tp_pct": 1.5,
+   "sl_pct": 0.75,
+   "max_trades": 2,
+   "allow_short": true
+  },
+  "note": "30-minute move of 0.6%+ on 1.5x average volume; follow it."
+ },
+ {
+  "id": "rsi_revert",
+  "name": "RSI snap-back",
+  "type": "rsi_revert",
+  "markets": [
+   "IN",
+   "US"
+  ],
+  "enabled": false,
+  "params": {
+   "rsi_n": 7,
+   "lo": 25,
+   "hi": 75,
+   "tp_mode": "vwap",
+   "sl_pct": 0.8,
+   "max_trades": 2,
+   "allow_short": true
+  },
+  "note": "Fade stretched moves (RSI7 < 25 or > 75); exit when price is back at VWAP."
+ },
+ {
+  "id": "news_orb",
+  "name": "News-filtered breakout",
+  "type": "orb",
+  "markets": [
+   "IN",
+   "US"
+  ],
+  "enabled": true,
+  "params": {
+   "range_bars": 1,
+   "tp_pct": 4.0,
+   "sl_mode": "range",
+   "max_sl_pct": 1.0,
+   "max_trades": 1,
+   "allow_short": true,
+   "news_filter": {
+    "min_abs": 0.3
+   },
+   "universe": "news",
+   "dir_filter": "first_bar",
+   "entry_until": "12:00"
+  },
+  "note": "Opening range breakout on stocks the news radar flagged (and your watchlist), only in the direction of the news score. Cannot be backtested; judged going forward."
+ },
+ {
+  "id": "ensemble",
+  "name": "Ensemble vote",
+  "type": "vote",
+  "markets": [
+   "IN",
+   "US"
+  ],
+  "enabled": false,
+  "params": {
+   "members": [
+    "orb15",
+    "vwap_trend",
+    "momentum",
+    "rsi_revert"
+   ],
+   "min_votes": 2,
+   "tp_pct": 1.5,
+   "sl_pct": 0.75,
+   "max_trades": 2,
+   "allow_short": true
+  },
+  "note": "Enter only when at least 2 of the 4 base models agree on the same bar."
+ },
+ {
+  "id": "goal4",
+  "name": "4% goal breakout",
+  "type": "orb",
+  "markets": [
+   "IN",
+   "US"
+  ],
+  "enabled": true,
+  "params": {
+   "range_bars": 1,
+   "tp_pct": 4.0,
+   "sl_mode": "range",
+   "max_sl_pct": 1.0,
+   "max_trades": 1,
+   "allow_short": true
+  },
+  "note": "Benchmark: original breakout on your watchlist, target +4% or hold to square-off."
+ },
+ {
+  "id": "inplay5",
+  "name": "In-play breakout (top 5)",
+  "type": "orb",
+  "markets": [
+   "IN"
+  ],
+  "enabled": true,
+  "params": {
+   "universe": "inplay",
+   "top_k": 5,
+   "range_bars": 2,
+   "tp_pct": 4.0,
+   "sl_mode": "range",
+   "max_sl_pct": 1.0,
+   "max_trades": 1,
+   "allow_short": true,
+   "entry_until": "12:00",
+   "dir_filter": "first_bar"
+  },
+  "note": "Tuned on 60 days: each day take the 5 stocks with the most unusual opening volume, trade the first break of the 30-minute range in the first bar's direction before 12:00, target +4% or hold to square-off."
+ },
+ {
+  "id": "inplay10",
+  "name": "In-play breakout (top 10)",
+  "type": "orb",
+  "markets": [
+   "IN"
+  ],
+  "enabled": true,
+  "params": {
+   "universe": "inplay",
+   "top_k": 10,
+   "range_bars": 1,
+   "tp_pct": 4.0,
+   "sl_mode": "range",
+   "max_sl_pct": 1.0,
+   "max_trades": 1,
+   "allow_short": true,
+   "entry_until": "12:00",
+   "dir_filter": "first_bar"
+  },
+  "note": "Wider version: top 10 stocks by opening volume, 15-minute range. More trades, smaller edge in the backtest."
+ }
 ]
