@@ -1,6 +1,6 @@
 {
- "mode": "history",
- "at": "2026-12-05T10:51:25.905070+00:00",
+ "mode": "intraday",
+ "at": "2026-12-05T11:01:20.389950+00:00",
  "ok": {
   "RELIANCE": 1050,
   "TCS": 1048,
@@ -84,7 +84,6 @@
   "HAVELLS": 1049,
   "CHOLAFIN": 1049,
   "ICICIGI": 1047,
-  "ICICIPRULI": 771,
   "NAUKRI": 1047,
   "MOTHERSON": 1049,
   "BOSCHLTD": 1048,
@@ -153,5 +152,7 @@
   "SPY": 1132,
   "QQQ": 1132
  },
- "failed": {}
+ "failed": {
+  "ICICIPRULI": "no rows"
+ }
 }
