@@ -1,8 +1,9 @@
 {
  "mode": "intraday",
- "at": "2026-12-08T21:36:33.198083+00:00",
+ "at": "2026-12-08T21:56:11.832384+00:00",
  "ok": {
   "RELIANCE": 1026,
+  "TCS": 1025,
   "HDFCBANK": 1026,
   "ICICIBANK": 1023,
   "INFY": 1025,
@@ -362,7 +363,6 @@
   "LMT": 1106
  },
  "failed": {
-  "TCS": "no rows",
   "ICICIPRULI": "no rows",
   "GUJGASLTD": "no rows",
   "BERGEPAICA": "no rows",

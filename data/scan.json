@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T21:37:07+00:00",
+ "at": "2026-12-08T21:56:45+00:00",
  "IN": {
   "date": "2026-12-08",
   "top": [
@@ -45,6 +45,19 @@
    {
     "date": "2026-12-08",
     "bars": 25,
+    "last": 2461.0,
+    "gapPct": 4.84,
+    "movePct": -3.68,
+    "dayPct": 0.98,
+    "rangePct": 6.27,
+    "rvol": 2.61,
+    "turnoverCr": 1081.2,
+    "sym": "BEML",
+    "score": 22.24
+   },
+   {
+    "date": "2026-12-08",
+    "bars": 25,
     "last": 882.55,
     "gapPct": 2.85,
     "movePct": -1.39,
@@ -54,19 +67,6 @@
     "turnoverCr": 510.3,
     "sym": "FORTIS",
     "score": 19.72
-   },
-   {
-    "date": "2026-12-08",
-    "bars": 25,
-    "last": 2461.0,
-    "gapPct": 4.84,
-    "movePct": -3.68,
-    "dayPct": 0.98,
-    "rangePct": 6.27,
-    "rvol": 2.26,
-    "turnoverCr": 936.5,
-    "sym": "BEML",
-    "score": 19.26
    },
    {
     "date": "2026-12-08",
@@ -208,27 +208,14 @@
     "date": "2026-12-08",
     "bars": 26,
     "last": 433.38,
-    "gapPct": 1.84,
-    "movePct": 9.35,
+    "gapPct": 2.44,
+    "movePct": 8.71,
     "dayPct": 11.36,
     "rangePct": 12.88,
     "rvol": 2.44,
     "turnoverCr": 437.1,
     "sym": "APP",
-    "score": 27.3
-   },
-   {
-    "date": "2026-12-08",
-    "bars": 26,
-    "last": 117.01,
-    "gapPct": 1.28,
-    "movePct": 4.39,
-    "dayPct": 5.73,
-    "rangePct": 7.08,
-    "rvol": 3.98,
-    "turnoverCr": 729.9,
-    "sym": "CSCO",
-    "score": 22.57
+    "score": 27.21
    },
    {
     "date": "2026-12-08",
@@ -246,15 +233,41 @@
    {
     "date": "2026-12-08",
     "bars": 26,
+    "last": 135.12,
+    "gapPct": 0.16,
+    "movePct": 5.23,
+    "dayPct": 5.4,
+    "rangePct": 5.98,
+    "rvol": 3.18,
+    "turnoverCr": 3648.1,
+    "sym": "SPCX",
+    "score": 17.14
+   },
+   {
+    "date": "2026-12-08",
+    "bars": 26,
     "last": 364.57,
     "gapPct": -2.32,
     "movePct": 1.4,
     "dayPct": -0.95,
     "rangePct": 4.15,
-    "rvol": 5.58,
-    "turnoverCr": 7502.0,
+    "rvol": 4.06,
+    "turnoverCr": 5310.2,
     "sym": "TSLA",
-    "score": 18.6
+    "score": 15.1
+   },
+   {
+    "date": "2026-12-08",
+    "bars": 26,
+    "last": 117.01,
+    "gapPct": 1.28,
+    "movePct": 4.39,
+    "dayPct": 5.73,
+    "rangePct": 7.08,
+    "rvol": 2.54,
+    "turnoverCr": 465.3,
+    "sym": "CSCO",
+    "score": 14.4
    },
    {
     "date": "2026-12-08",
@@ -264,49 +277,10 @@
     "movePct": 6.46,
     "dayPct": 6.79,
     "rangePct": 7.2,
-    "rvol": 2.74,
-    "turnoverCr": 354.6,
+    "rvol": 1.72,
+    "turnoverCr": 226.3,
     "sym": "IBM",
-    "score": 18.55
-   },
-   {
-    "date": "2026-12-08",
-    "bars": 26,
-    "last": 113.34,
-    "gapPct": 0.73,
-    "movePct": -2.34,
-    "dayPct": -1.63,
-    "rangePct": 4.68,
-    "rvol": 4.38,
-    "turnoverCr": 447.1,
-    "sym": "C",
-    "score": 13.45
-   },
-   {
-    "date": "2026-12-08",
-    "bars": 26,
-    "last": 31.06,
-    "gapPct": -3.59,
-    "movePct": 3.26,
-    "dayPct": -0.45,
-    "rangePct": 10.9,
-    "rvol": 1.91,
-    "turnoverCr": 238.7,
-    "sym": "IONQ",
-    "score": 13.08
-   },
-   {
-    "date": "2026-12-08",
-    "bars": 26,
-    "last": 135.12,
-    "gapPct": 0.16,
-    "movePct": 5.23,
-    "dayPct": 5.4,
-    "rangePct": 5.98,
-    "rvol": 2.29,
-    "turnoverCr": 2853.2,
-    "sym": "SPCX",
-    "score": 12.34
+    "score": 11.64
    },
    {
     "date": "2026-12-08",
@@ -316,10 +290,10 @@
     "movePct": 7.51,
     "dayPct": 8.15,
     "rangePct": 11.28,
-    "rvol": 1.37,
+    "rvol": 1.36,
     "turnoverCr": 116.0,
     "sym": "DDOG",
-    "score": 11.11
+    "score": 11.03
    },
    {
     "date": "2026-12-08",
@@ -337,15 +311,28 @@
    {
     "date": "2026-12-08",
     "bars": 26,
-    "last": 375.9,
-    "gapPct": 0.89,
-    "movePct": 2.85,
-    "dayPct": 3.76,
-    "rangePct": 6.81,
-    "rvol": 2.35,
-    "turnoverCr": 354.8,
-    "sym": "NET",
-    "score": 8.79
+    "last": 31.06,
+    "gapPct": -3.59,
+    "movePct": 3.26,
+    "dayPct": -0.45,
+    "rangePct": 10.9,
+    "rvol": 1.39,
+    "turnoverCr": 180.8,
+    "sym": "IONQ",
+    "score": 9.52
+   },
+   {
+    "date": "2026-12-08",
+    "bars": 26,
+    "last": 113.34,
+    "gapPct": 0.73,
+    "movePct": -2.34,
+    "dayPct": -1.63,
+    "rangePct": 4.68,
+    "rvol": 2.86,
+    "turnoverCr": 292.7,
+    "sym": "C",
+    "score": 8.78
    },
    {
     "date": "2026-12-08",
@@ -363,41 +350,54 @@
    {
     "date": "2026-12-08",
     "bars": 26,
-    "last": 19.1,
-    "gapPct": 0.0,
-    "movePct": 3.19,
-    "dayPct": 3.19,
-    "rangePct": 7.22,
-    "rvol": 2.6,
-    "turnoverCr": 39.7,
-    "sym": "OKLO",
-    "score": 8.29
+    "last": 476.82,
+    "gapPct": 0.75,
+    "movePct": 3.17,
+    "dayPct": 3.95,
+    "rangePct": 3.72,
+    "rvol": 1.63,
+    "turnoverCr": 1492.4,
+    "sym": "MSFT",
+    "score": 6.39
    },
    {
     "date": "2026-12-08",
     "bars": 26,
-    "last": 129.72,
-    "gapPct": 0.36,
-    "movePct": -1.2,
-    "dayPct": -0.84,
-    "rangePct": 3.25,
-    "rvol": 4.93,
-    "turnoverCr": 23640.5,
-    "sym": "NVDA",
-    "score": 7.69
+    "last": 375.9,
+    "gapPct": 0.88,
+    "movePct": 2.85,
+    "dayPct": 3.75,
+    "rangePct": 6.81,
+    "rvol": 1.7,
+    "turnoverCr": 312.4,
+    "sym": "NET",
+    "score": 6.34
    },
    {
     "date": "2026-12-08",
     "bars": 26,
-    "last": 184.34,
-    "gapPct": 1.13,
-    "movePct": 2.66,
-    "dayPct": 3.81,
-    "rangePct": 4.59,
-    "rvol": 1.95,
-    "turnoverCr": 577.0,
-    "sym": "PLTR",
-    "score": 7.39
+    "last": 22.33,
+    "gapPct": 0.82,
+    "movePct": -3.96,
+    "dayPct": -3.17,
+    "rangePct": 12.19,
+    "rvol": 1.32,
+    "turnoverCr": 95.1,
+    "sym": "SMCI",
+    "score": 6.31
+   },
+   {
+    "date": "2026-12-08",
+    "bars": 26,
+    "last": 298.48,
+    "gapPct": 2.05,
+    "movePct": 3.53,
+    "dayPct": 5.65,
+    "rangePct": 7.85,
+    "rvol": 1.13,
+    "turnoverCr": 229.6,
+    "sym": "SNOW",
+    "score": 6.31
    }
   ],
   "count": 122
