@@ -1,10 +1,11 @@
 {
- "mode": "history",
- "at": "2026-12-08T07:28:22.129802+00:00",
+ "mode": "intraday",
+ "at": "2026-12-08T07:44:51.776640+00:00",
  "ok": {
   "RELIANCE": 1026,
   "TCS": 1025,
   "HDFCBANK": 1026,
+  "ICICIBANK": 1023,
   "INFY": 1025,
   "BHARTIARTL": 1024,
   "SBIN": 1025,
@@ -83,7 +84,6 @@
   "HAVELLS": 1025,
   "CHOLAFIN": 1025,
   "ICICIGI": 1024,
-  "ICICIPRULI": 771,
   "NAUKRI": 1024,
   "MOTHERSON": 1025,
   "BOSCHLTD": 1024,
@@ -312,7 +312,6 @@
   "SNAP": 1106,
   "PINS": 1106,
   "SPOT": 1106,
-  "ROKU": 1040,
   "TTD": 1106,
   "AFRM": 1106,
   "UPST": 1106,
@@ -364,8 +363,9 @@
   "LMT": 1106
  },
  "failed": {
-  "ICICIBANK": "no rows",
+  "ICICIPRULI": "no rows",
   "GUJGASLTD": "no rows",
-  "BERGEPAICA": "no rows"
+  "BERGEPAICA": "no rows",
+  "ROKU": "no rows"
  }
 }
