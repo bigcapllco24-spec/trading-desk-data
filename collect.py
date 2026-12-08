@@ -8,6 +8,8 @@ import pandas as pd
 import yfinance as yf
 
 mode = sys.argv[1] if len(sys.argv) > 1 else "intraday"
+if mode == "daily":
+    import daily; daily.main(); raise SystemExit
 U = json.loads(Path("universe.json").read_text())
 period = "60d" if mode == "history" else "5d"
 log = {"mode": mode, "at": pd.Timestamp.utcnow().isoformat(), "ok": {}, "failed": {}}
