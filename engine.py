@@ -137,7 +137,30 @@ def sig_rsi_revert(bars, i, p, ind):
     return 0
 
 
-SIGNALS = {"orb": sig_orb, "vwap_ema": sig_vwap_ema, "momentum": sig_momentum, "rsi_revert": sig_rsi_revert}
+def sig_first_bar(bars, i, p, ind):
+    """Direction of the opening bar(s), decided at the close of bar range_bars-1 (e.g. gap-and-go)."""
+    n = int(p.get("range_bars", 1))
+    if i != n - 1:
+        return 0
+    move = (bars[i]["c"] / bars[0]["o"] - 1) * 100
+    th = float(p.get("min_move_pct", 0.3))
+    return 1 if move >= th else -1 if move <= -th else 0
+
+
+def sig_vwap_pull(bars, i, p, ind):
+    """Trend-day pullback: fast EMA above slow EMA and price above VWAP, bar dips to VWAP and closes above (mirror for shorts)."""
+    if i < int(p.get("from_bar", 4)):
+        return 0
+    f, s_ = int(p.get("fast", 3)), int(p.get("slow", 8))
+    ef, es, vw, b = ind[f"ema{f}"], ind[f"ema{s_}"], ind["vwap"][i], bars[i]
+    if ef[i] > es[i] and b["l"] <= vw * 1.001 and b["c"] > vw:
+        return 1
+    if ef[i] < es[i] and b["h"] >= vw * 0.999 and b["c"] < vw:
+        return -1
+    return 0
+
+
+SIGNALS = {"first_bar": sig_first_bar, "vwap_pull": sig_vwap_pull, "orb": sig_orb, "vwap_ema": sig_vwap_ema, "momentum": sig_momentum, "rsi_revert": sig_rsi_revert}
 DEFAULT_MEMBERS = [("orb", {}), ("vwap_ema", {}), ("momentum", {}), ("rsi_revert", {})]
 
 
@@ -196,7 +219,7 @@ def simulate(model, sym, bars, ind, market, settings, news, models_by_id, last_c
             px = b["o"] * (1 + slip * d)
             qty = math.floor(cap / px) if market == "IN" else round(cap / px, 4)
             if qty > 0:
-                if model["type"] == "orb" and p.get("sl_mode", "range") == "range":
+                if p.get("sl_mode", "range" if model["type"] in ("orb", "first_bar") else "pct") == "range":
                     n = int(p.get("range_bars", 1))
                     edge = min(x["l"] for x in bars[:n]) if d > 0 else max(x["h"] for x in bars[:n])
                     sl_dist = min(abs(px - edge) / px * 100, float(p.get("max_sl_pct", 1.0)))
@@ -221,6 +244,9 @@ def simulate(model, sym, bars, ind, market, settings, news, models_by_id, last_c
                 exit_px, why = min(pos["tp"], b["o"]), "target"
             elif bt >= hm(squareoff):
                 exit_px, why = b["c"], "square-off"
+            if exit_px is None and p.get("trail_pct"):
+                tr = float(p["trail_pct"]) / 100
+                pos["sl"] = max(pos["sl"], b["h"] * (1 - tr)) if d > 0 else min(pos["sl"], b["l"] * (1 + tr))
             if exit_px is not None:
                 trades.append(close_trade(pos, exit_px * (1 - slip * d), b["t"] + BAR if why == "square-off" else b["t"], why, rt, market, sym, cap))
                 pos = None
@@ -234,6 +260,24 @@ def simulate(model, sym, bars, ind, market, settings, news, models_by_id, last_c
             if s and p.get("dir_filter") == "first_bar" and i > 0:
                 if (s > 0) != (bars[0]["c"] > bars[0]["o"]):
                     s = 0
+            if s and p.get("gap_min") is not None:
+                g = ind.get("gap")
+                if g is None or abs(g) < float(p["gap_min"]):
+                    s = 0
+                elif p.get("gap_dir") == "with" and (g > 0) != (s > 0):
+                    s = 0
+                elif p.get("gap_dir") == "against" and (g > 0) == (s > 0):
+                    s = 0
+            if s and p.get("mkt_filter"):
+                mk = ind.get("mkt")
+                if mk is None or mk == 0 or (mk > 0) != (s > 0):
+                    s = 0
+            if s and p.get("vwap_side") and ((s > 0) != (bars[i]["c"] > ind["vwap"][i])):
+                s = 0
+            if s and p.get("rvol_min") is not None and (ind.get("rvol") or 0) < float(p["rvol_min"]):
+                s = 0
+            if s and p.get("long_only") and s < 0:
+                s = 0
             if s and nf:
                 need = float(nf.get("min_abs", 0.3))
                 if nscore is None or abs(nscore) < need or (nscore > 0) != (s > 0):
@@ -325,7 +369,7 @@ def run(d):
     st = json.loads((d / "state.json").read_text())
     market, date, final = st["market"], st["date"], bool(st.get("final"))
     settings, news = st["settings"], st.get("news") or {}
-    models = [m for m in st["models"] if m.get("enabled", True) and market in m.get("markets", ["IN", "US"])]
+    models = [m for m in st["models"] if m.get("enabled", True) and market in m.get("markets", ["IN", "US"]) and m.get("type") in SIGNALS | {"vote": 1}]
     models_by_id = {m["id"]: m for m in st["models"]}
     now_ts = int(st.get("now") or time.time())
     issues, symbols, per_model, last_ts = [], {}, {m["id"]: [] for m in models}, []
@@ -336,7 +380,16 @@ def run(d):
     uni = lambda m: m.get("params", {}).get("universe", "watch")
     maxk = max([int(m["params"].get("top_k", 5)) for m in models if uni(m) == "inplay"] + [0])
     news_syms = sorted(news) if any(uni(m) == "news" for m in models) else []
-    allsyms = list(dict.fromkeys(watch_syms + in_syms[:maxk] + news_syms))
+    ctxall = st.get("ctx") or {}
+    RK = {"rvol": lambda c: c.get("rvol") or 0, "gap": lambda c: abs(c.get("gap") or 0),
+          "rvolgap": lambda c: (c.get("rvol") or 0) * (abs(c.get("gap") or 0) + 0.3)}
+    def ranked(m):
+        k, key = int(m["params"].get("top_k", 5)), m["params"].get("rank", "rvol")
+        if key == "rvol" or not ctxall:
+            return in_syms[:k]
+        return [s for s, _ in sorted(ctxall.items(), key=lambda kv: -RK[key](kv[1]))[:k]]
+    extra = [s for m in models if uni(m) == "inplay" for s in ranked(m)]
+    allsyms = list(dict.fromkeys(watch_syms + in_syms[:maxk] + extra + news_syms))
     for sym in allsyms:
         bars = load_bars(d, market, date, final, now_ts, issues, sym)
         if not bars:
@@ -347,14 +400,16 @@ def run(d):
                         "high": round(max(b["h"] for b in bars), 2), "low": round(min(b["l"] for b in bars), 2),
                         "chgPct": round((bars[-1]["c"] / o - 1) * 100, 2), "bars": len(bars),
                         "spark": [round(b["c"], 2) for b in bars]}
-        symbols[sym]["tag"] = "watch" if sym in watch_syms else "in play" if sym in in_syms[:maxk] else "news"
+        symbols[sym]["tag"] = "watch" if sym in watch_syms else "news" if sym in news else "in play"
         if sym not in watch_syms and sym not in in_syms[:5]:
             symbols[sym].pop("spark", None)
         ind = indicators(bars, models)
+        ctx = (st.get("ctx") or {}).get(sym, {})
+        ind["gap"], ind["rvol"], ind["mkt"] = ctx.get("gap"), ctx.get("rvol"), st.get("mkt_dir")
         for m in models:
             u = uni(m)
             if (u == "watch" and sym not in watch_syms) or (u == "news" and sym not in news and sym not in watch_syms) \
-                    or (u == "inplay" and sym not in in_syms[:int(m["params"].get("top_k", 5))]):
+                    or (u == "inplay" and sym not in ranked(m)):
                 continue
             per_model[m["id"]] += simulate(m, sym, bars, ind, market, settings, news, models_by_id, final)
 
@@ -431,7 +486,7 @@ def prep(d, repo):
                 continue
             day = dtm.date().isoformat()
             if day not in first:
-                first[day] = (t, float(c[1]), float(c[5]))
+                first[day] = (t, float(c[1]), float(c[5]), float(c[4]))
             lastc[day] = float(c[4])
             if day == date:
                 latest = max(latest, t)
@@ -444,8 +499,15 @@ def prep(d, repo):
         if av <= 0:
             continue
         rank.append({"sym": p.stem, "rvol": round(first[date][2] / av, 2),
-                     "gapPct": round((first[date][1] / lastc[days[i - 1]] - 1) * 100, 2)})
+                     "gapPct": round((first[date][1] / lastc[days[i - 1]] - 1) * 100, 2),
+                     "fb": (first[date][3] / first[date][1] - 1) * 100})
     rank.sort(key=lambda x: -x["rvol"])
+    fbs = sorted(x["fb"] for x in rank)
+    med = fbs[len(fbs) // 2] if fbs else 0.0
+    st["mkt_dir"] = 1 if med > 0.05 else -1 if med < -0.05 else 0
+    st["ctx"] = {x["sym"]: {"gap": x["gapPct"], "rvol": x["rvol"]} for x in rank}
+    for x in rank:
+        x.pop("fb", None)
     st["inplay"] = rank[:15]
     issues = []
     if not rank:
@@ -454,16 +516,18 @@ def prep(d, repo):
         st["final"] = False
         issues.append(f"collected data only through {tstr(latest + BAR, market)}; day not final yet")
     st["prepIssues"] = issues
-    models = [m for m in st["models"] if m.get("enabled", True) and market in m.get("markets", ["IN", "US"])]
+    models = [m for m in st["models"] if m.get("enabled", True) and market in m.get("markets", ["IN", "US"]) and m.get("type") != "swing"]
     maxk = max([int(m.get("params", {}).get("top_k", 5)) for m in models if m.get("params", {}).get("universe") == "inplay"] + [0])
-    need = {w["sym"] for w in st["settings"]["watch"][market]} | {x["sym"] for x in rank[:maxk]} | set(st.get("news") or {})
+    need = {w["sym"] for w in st["settings"]["watch"][market]} | {x["sym"] for x in rank[:max(maxk, 20)]} | set(st.get("news") or {})
+    need |= {x["sym"] for x in sorted(rank, key=lambda x: -abs(x["gapPct"]))[:20]}
+    need |= {x["sym"] for x in sorted(rank, key=lambda x: -x["rvol"] * (abs(x["gapPct"]) + 0.3))[:20]}
     for sym in need:
         src = repo / "data" / market / f"{sym}.csv"
         if src.exists():
             shutil.copy(src, d / f"bars_{sym}.csv")
             (d / f"bars_{sym}.json").unlink(missing_ok=True)
     (d / "state.json").write_text(json.dumps(st))
-    print("in play:", [(x["sym"], x["rvol"]) for x in rank[:8]], "| data through", tstr(latest + BAR, market) if latest else "-", "|", issues)
+    print("market:", st["mkt_dir"], "| in play:", [(x["sym"], x["rvol"]) for x in rank[:8]], "| data through", tstr(latest + BAR, market) if latest else "-", "|", issues)
 
 
 def urls(d):

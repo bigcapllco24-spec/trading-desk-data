@@ -1,0 +1,56 @@
+[
+ {
+  "id": "sw_in_gap",
+  "name": "News gap-follow (swing)",
+  "type": "swing",
+  "markets": [
+   "IN"
+  ],
+  "enabled": true,
+  "params": {
+   "rule": "gap_follow",
+   "gap": 2,
+   "rv": 2,
+   "cp": 0.5,
+   "sl_atr": 2.5,
+   "hold": 10,
+   "tp_atr": 0
+  },
+  "note": "Buy at the next open after a stock gaps up 2%+ on 2x normal volume and holds into the close (usually a news event). Stop 2.5 ATR, hold up to 10 days. 2-year test: +0.93% a trade on unseen data (120 trades), 64 of 72 variants positive."
+ },
+ {
+  "id": "sw_us_rebound",
+  "name": "Overreaction rebound (swing)",
+  "type": "swing",
+  "markets": [
+   "US"
+  ],
+  "enabled": true,
+  "params": {
+   "rule": "rebound",
+   "drop": 4,
+   "rv": 1.5,
+   "trend": false,
+   "hold": 5,
+   "sl_atr": 3
+  },
+  "note": "Buy at the next open after a 4%+ one-day drop on 1.5x volume; hold 5 days, stop 3 ATR. 2-year test: +1.1% a trade on unseen data (387 trades, 55% winners)."
+ },
+ {
+  "id": "sw_us_mom",
+  "name": "Momentum leaders (swing)",
+  "type": "swing",
+  "markets": [
+   "US"
+  ],
+  "enabled": true,
+  "params": {
+   "rule": "momentum",
+   "r20": 15,
+   "rv": 1.5,
+   "hold": 20,
+   "sl_atr": 3
+  },
+  "note": "Buy stocks up 15%+ in 20 days, at a new high, on rising volume; hold up to 20 days, stop 3 ATR. Unseen data: +2.4% a trade but only 44% winners (big wins, many small losses)."
+ }
+]
