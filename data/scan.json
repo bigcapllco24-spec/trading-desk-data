@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T22:21:35+00:00",
+ "at": "2026-12-12T00:50:23+00:00",
  "IN": {
   "date": "2026-12-11",
   "top": [
@@ -63,7 +63,7 @@
     "movePct": 3.03,
     "dayPct": 2.7,
     "rangePct": 5.77,
-    "rvol": 7.21,
+    "rvol": 7.17,
     "turnoverCr": 95.9,
     "sym": "DEVYANI",
     "score": 16.75
@@ -220,41 +220,28 @@
    {
     "date": "2026-12-11",
     "bars": 26,
-    "last": 300.37,
-    "gapPct": -8.72,
-    "movePct": -0.25,
-    "dayPct": -8.95,
-    "rangePct": 5.72,
-    "rvol": 3.72,
-    "turnoverCr": 749.8,
-    "sym": "DELL",
-    "score": 33.37
-   },
-   {
-    "date": "2026-12-11",
-    "bars": 26,
-    "last": 687.48,
-    "gapPct": 2.76,
-    "movePct": 3.05,
-    "dayPct": 5.9,
-    "rangePct": 4.16,
-    "rvol": 4.2,
-    "turnoverCr": 3652.7,
-    "sym": "META",
-    "score": 24.4
-   },
-   {
-    "date": "2026-12-11",
-    "bars": 26,
     "last": 309.33,
     "gapPct": 3.25,
     "movePct": -9.41,
     "dayPct": -6.47,
     "rangePct": 15.27,
-    "rvol": 1.8,
-    "turnoverCr": 289.1,
+    "rvol": 2.35,
+    "turnoverCr": 377.8,
     "sym": "NET",
-    "score": 22.79
+    "score": 29.75
+   },
+   {
+    "date": "2026-12-11",
+    "bars": 26,
+    "last": 687.5,
+    "gapPct": 2.76,
+    "movePct": 3.05,
+    "dayPct": 5.9,
+    "rangePct": 4.16,
+    "rvol": 4.38,
+    "turnoverCr": 3574.1,
+    "sym": "META",
+    "score": 25.45
    },
    {
     "date": "2026-12-11",
@@ -264,36 +251,10 @@
     "movePct": -1.37,
     "dayPct": -4.79,
     "rangePct": 1.72,
-    "rvol": 4.42,
-    "turnoverCr": 609.1,
+    "rvol": 5.38,
+    "turnoverCr": 742.2,
     "sym": "XLE",
-    "score": 21.35
-   },
-   {
-    "date": "2026-12-11",
-    "bars": 26,
-    "last": 350.8,
-    "gapPct": 2.46,
-    "movePct": 6.25,
-    "dayPct": 8.87,
-    "rangePct": 7.2,
-    "rvol": 2.24,
-    "turnoverCr": 1499.7,
-    "sym": "AVGO",
-    "score": 19.51
-   },
-   {
-    "date": "2026-12-11",
-    "bars": 26,
-    "last": 4.65,
-    "gapPct": 1.18,
-    "movePct": -9.36,
-    "dayPct": -8.28,
-    "rangePct": 11.76,
-    "rvol": 1.77,
-    "turnoverCr": 31.3,
-    "sym": "MARA",
-    "score": 18.66
+    "score": 24.15
    },
    {
     "date": "2026-12-11",
@@ -303,23 +264,62 @@
     "movePct": -4.6,
     "dayPct": -5.52,
     "rangePct": 5.02,
-    "rvol": 3.3,
-    "turnoverCr": 379.7,
+    "rvol": 4.18,
+    "turnoverCr": 481.5,
     "sym": "NOW",
-    "score": 18.35
+    "score": 23.24
    },
    {
     "date": "2026-12-11",
     "bars": 26,
-    "last": 264.77,
-    "gapPct": -1.21,
-    "movePct": -4.07,
-    "dayPct": -5.23,
-    "rangePct": 5.82,
-    "rvol": 3.19,
-    "turnoverCr": 622.0,
-    "sym": "SNOW",
-    "score": 16.84
+    "last": 350.87,
+    "gapPct": 2.45,
+    "movePct": 6.27,
+    "dayPct": 8.88,
+    "rangePct": 7.2,
+    "rvol": 2.39,
+    "turnoverCr": 1675.2,
+    "sym": "AVGO",
+    "score": 20.84
+   },
+   {
+    "date": "2026-12-11",
+    "bars": 26,
+    "last": 4.65,
+    "gapPct": 1.18,
+    "movePct": -9.36,
+    "dayPct": -8.28,
+    "rangePct": 11.76,
+    "rvol": 1.76,
+    "turnoverCr": 31.3,
+    "sym": "MARA",
+    "score": 18.55
+   },
+   {
+    "date": "2026-12-11",
+    "bars": 26,
+    "last": 300.37,
+    "gapPct": -8.38,
+    "movePct": -0.62,
+    "dayPct": -8.95,
+    "rangePct": 5.72,
+    "rvol": 1.99,
+    "turnoverCr": 402.9,
+    "sym": "DELL",
+    "score": 17.91
+   },
+   {
+    "date": "2026-12-11",
+    "bars": 26,
+    "last": 144.86,
+    "gapPct": -0.58,
+    "movePct": 4.69,
+    "dayPct": 4.08,
+    "rangePct": 6.87,
+    "rvol": 2.87,
+    "turnoverCr": 3411.1,
+    "sym": "SPCX",
+    "score": 15.12
    },
    {
     "date": "2026-12-11",
@@ -337,15 +337,15 @@
    {
     "date": "2026-12-11",
     "bars": 26,
-    "last": 144.86,
-    "gapPct": -0.37,
-    "movePct": 4.47,
-    "dayPct": 4.08,
-    "rangePct": 6.87,
-    "rvol": 2.66,
-    "turnoverCr": 3260.4,
-    "sym": "SPCX",
-    "score": 12.87
+    "last": 61.88,
+    "gapPct": -1.2,
+    "movePct": 4.39,
+    "dayPct": 3.13,
+    "rangePct": 6.5,
+    "rvol": 2.31,
+    "turnoverCr": 384.3,
+    "sym": "NFLX",
+    "score": 12.91
    },
    {
     "date": "2026-12-11",
@@ -363,41 +363,41 @@
    {
     "date": "2026-12-11",
     "bars": 26,
-    "last": 756.48,
-    "gapPct": 2.67,
-    "movePct": 3.93,
-    "dayPct": 6.7,
-    "rangePct": 6.23,
-    "rvol": 1.85,
-    "turnoverCr": 5758.0,
-    "sym": "MU",
-    "score": 12.21
-   },
-   {
-    "date": "2026-12-11",
-    "bars": 26,
     "last": 66.19,
     "gapPct": 3.36,
     "movePct": 3.91,
     "dayPct": 7.4,
     "rangePct": 7.46,
     "rvol": 1.64,
-    "turnoverCr": 40.2,
+    "turnoverCr": 40.3,
     "sym": "AFRM",
     "score": 11.92
    },
    {
     "date": "2026-12-11",
     "bars": 26,
-    "last": 61.88,
-    "gapPct": -1.15,
-    "movePct": 4.33,
-    "dayPct": 3.13,
-    "rangePct": 6.63,
-    "rvol": 2.13,
-    "turnoverCr": 355.7,
-    "sym": "NFLX",
-    "score": 11.67
+    "last": 225.83,
+    "gapPct": 1.71,
+    "movePct": -4.74,
+    "dayPct": -3.11,
+    "rangePct": 6.02,
+    "rvol": 1.76,
+    "turnoverCr": 95.6,
+    "sym": "CEG",
+    "score": 11.35
+   },
+   {
+    "date": "2026-12-11",
+    "bars": 26,
+    "last": 11.48,
+    "gapPct": 6.31,
+    "movePct": 1.68,
+    "dayPct": 8.1,
+    "rangePct": 3.72,
+    "rvol": 1.42,
+    "turnoverCr": 5.6,
+    "sym": "LI",
+    "score": 11.35
    }
   ],
   "count": 122
