@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:45:13+00:00",
+ "at": "2026-12-12T11:18:11+00:00",
  "IN": {
   "date": "2026-12-11",
   "top": [
@@ -63,7 +63,7 @@
     "movePct": 3.03,
     "dayPct": 2.7,
     "rangePct": 5.77,
-    "rvol": 7.21,
+    "rvol": 7.17,
     "turnoverCr": 95.9,
     "sym": "DEVYANI",
     "score": 16.75
@@ -233,15 +233,28 @@
    {
     "date": "2026-12-11",
     "bars": 26,
-    "last": 350.8,
-    "gapPct": 2.46,
-    "movePct": 6.25,
-    "dayPct": 8.87,
+    "last": 58.82,
+    "gapPct": -3.46,
+    "movePct": -1.37,
+    "dayPct": -4.79,
+    "rangePct": 1.72,
+    "rvol": 4.33,
+    "turnoverCr": 597.0,
+    "sym": "XLE",
+    "score": 20.91
+   },
+   {
+    "date": "2026-12-11",
+    "bars": 26,
+    "last": 350.87,
+    "gapPct": 2.45,
+    "movePct": 6.27,
+    "dayPct": 8.88,
     "rangePct": 7.2,
-    "rvol": 2.24,
+    "rvol": 2.13,
     "turnoverCr": 1499.7,
     "sym": "AVGO",
-    "score": 19.51
+    "score": 18.57
    },
    {
     "date": "2026-12-11",
@@ -260,27 +273,14 @@
     "date": "2026-12-11",
     "bars": 26,
     "last": 300.37,
-    "gapPct": -8.72,
-    "movePct": -0.25,
+    "gapPct": -8.38,
+    "movePct": -0.62,
     "dayPct": -8.95,
     "rangePct": 5.72,
     "rvol": 1.99,
     "turnoverCr": 402.9,
     "sym": "DELL",
-    "score": 17.85
-   },
-   {
-    "date": "2026-12-11",
-    "bars": 26,
-    "last": 687.48,
-    "gapPct": 2.76,
-    "movePct": 3.05,
-    "dayPct": 5.9,
-    "rangePct": 4.16,
-    "rvol": 2.49,
-    "turnoverCr": 2161.6,
-    "sym": "META",
-    "score": 14.47
+    "score": 17.91
    },
    {
     "date": "2026-12-11",
@@ -307,19 +307,6 @@
     "turnoverCr": 8.8,
     "sym": "CLSK",
     "score": 12.34
-   },
-   {
-    "date": "2026-12-11",
-    "bars": 26,
-    "last": 58.82,
-    "gapPct": -3.46,
-    "movePct": -1.37,
-    "dayPct": -4.79,
-    "rangePct": 1.72,
-    "rvol": 2.48,
-    "turnoverCr": 341.9,
-    "sym": "XLE",
-    "score": 11.98
    },
    {
     "date": "2026-12-11",
@@ -398,6 +385,19 @@
     "turnoverCr": 43.1,
     "sym": "RIVN",
     "score": 11.14
+   },
+   {
+    "date": "2026-12-11",
+    "bars": 26,
+    "last": 61.88,
+    "gapPct": -1.2,
+    "movePct": 4.39,
+    "dayPct": 3.13,
+    "rangePct": 6.5,
+    "rvol": 1.77,
+    "turnoverCr": 295.6,
+    "sym": "NFLX",
+    "score": 9.89
    }
   ],
   "count": 122
