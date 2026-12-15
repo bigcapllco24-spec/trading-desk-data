@@ -1,6 +1,6 @@
 {
  "mode": "intraday",
- "at": "2026-12-15T04:02:36.151160+00:00",
+ "at": "2026-12-15T07:07:31.877386+00:00",
  "ok": {
   "RELIANCE": 1026,
   "TCS": 1026,
@@ -15,12 +15,14 @@
   "KOTAKBANK": 1026,
   "AXISBANK": 1026,
   "BAJFINANCE": 1026,
+  "HCLTECH": 1026,
   "SUNPHARMA": 1026,
   "MARUTI": 1026,
   "M&M": 1026,
   "NTPC": 1025,
   "TITAN": 1026,
   "ULTRACEMCO": 1026,
+  "ONGC": 1026,
   "POWERGRID": 1026,
   "TMPV": 1025,
   "TMCV": 1026,
@@ -361,8 +363,6 @@
   "LMT": 1106
  },
  "failed": {
-  "HCLTECH": "no rows",
-  "ONGC": "no rows",
   "ICICIPRULI": "no rows",
   "GUJGASLTD": "no rows",
   "BERGEPAICA": "no rows",
