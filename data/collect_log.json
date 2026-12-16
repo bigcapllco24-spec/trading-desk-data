@@ -1,6 +1,6 @@
 {
  "mode": "intraday",
- "at": "2026-12-16T04:33:57.883259+00:00",
+ "at": "2026-12-16T04:44:39.684409+00:00",
  "ok": {
   "RELIANCE": 1026,
   "TCS": 1026,
@@ -14,6 +14,7 @@
   "HINDUNILVR": 1026,
   "KOTAKBANK": 1026,
   "AXISBANK": 1026,
+  "BAJFINANCE": 1026,
   "HCLTECH": 1026,
   "SUNPHARMA": 1026,
   "MARUTI": 1026,
@@ -362,7 +363,6 @@
   "LMT": 1106
  },
  "failed": {
-  "BAJFINANCE": "no rows",
   "ICICIPRULI": "no rows",
   "GUJGASLTD": "no rows",
   "BERGEPAICA": "no rows",
