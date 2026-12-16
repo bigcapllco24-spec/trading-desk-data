@@ -1,6 +1,6 @@
 {
  "mode": "intraday",
- "at": "2026-12-16T16:17:13.030264+00:00",
+ "at": "2026-12-16T18:22:52.326590+00:00",
  "ok": {
   "RELIANCE": 1026,
   "TCS": 1026,
@@ -25,6 +25,7 @@
   "ONGC": 1026,
   "POWERGRID": 1026,
   "TMPV": 1025,
+  "TMCV": 1026,
   "TATASTEEL": 1026,
   "ADANIENT": 1025,
   "ADANIPORTS": 1026,
@@ -279,7 +280,7 @@
   "PANW": 1103,
   "SPY": 1103,
   "QQQ": 1103,
-  "ANT": 456,
+  "ANT": 464,
   "SPCX": 1103,
   "IBM": 1103,
   "CSCO": 1103,
@@ -362,7 +363,6 @@
   "LMT": 1103
  },
  "failed": {
-  "TMCV": "no rows",
   "ICICIPRULI": "no rows",
   "GUJGASLTD": "no rows",
   "BERGEPAICA": "no rows",
