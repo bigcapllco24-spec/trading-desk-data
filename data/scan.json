@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T10:36:50+00:00",
+ "at": "2026-12-17T11:54:06+00:00",
  "IN": {
   "date": "2026-12-17",
   "top": [
@@ -233,6 +233,19 @@
    {
     "date": "2026-12-16",
     "bars": 26,
+    "last": 322.68,
+    "gapPct": 4.53,
+    "movePct": 3.49,
+    "dayPct": 8.18,
+    "rangePct": 5.04,
+    "rvol": 1.46,
+    "turnoverCr": 319.1,
+    "sym": "DELL",
+    "score": 11.71
+   },
+   {
+    "date": "2026-12-16",
+    "bars": 26,
     "last": 453.9,
     "gapPct": 7.0,
     "movePct": 2.07,
@@ -285,9 +298,22 @@
    {
     "date": "2026-12-16",
     "bars": 26,
+    "last": 333.39,
+    "gapPct": 4.36,
+    "movePct": 0.65,
+    "dayPct": 5.04,
+    "rangePct": 3.02,
+    "rvol": 1.79,
+    "turnoverCr": 697.5,
+    "sym": "TSM",
+    "score": 8.97
+   },
+   {
+    "date": "2026-12-16",
+    "bars": 26,
     "last": 204.07,
-    "gapPct": 4.14,
-    "movePct": 2.88,
+    "gapPct": 4.08,
+    "movePct": 2.94,
     "dayPct": 7.15,
     "rangePct": 6.05,
     "rvol": 1.27,
@@ -307,19 +333,6 @@
     "turnoverCr": 235.3,
     "sym": "GEV",
     "score": 8.91
-   },
-   {
-    "date": "2026-12-16",
-    "bars": 26,
-    "last": 333.39,
-    "gapPct": 3.41,
-    "movePct": 1.58,
-    "dayPct": 5.04,
-    "rangePct": 3.02,
-    "rvol": 1.75,
-    "turnoverCr": 697.5,
-    "sym": "TSM",
-    "score": 8.73
    },
    {
     "date": "2026-12-16",
@@ -363,15 +376,15 @@
    {
     "date": "2026-12-16",
     "bars": 26,
-    "last": 322.68,
-    "gapPct": 4.53,
-    "movePct": 3.49,
-    "dayPct": 8.18,
-    "rangePct": 5.04,
-    "rvol": 0.9,
-    "turnoverCr": 196.2,
-    "sym": "DELL",
-    "score": 7.22
+    "last": 25.48,
+    "gapPct": -2.14,
+    "movePct": -2.08,
+    "dayPct": -4.17,
+    "rangePct": 3.07,
+    "rvol": 1.83,
+    "turnoverCr": 134.7,
+    "sym": "PFE",
+    "score": 7.72
    },
    {
     "date": "2026-12-16",
@@ -385,19 +398,6 @@
     "turnoverCr": 173.7,
     "sym": "AMAT",
     "score": 6.89
-   },
-   {
-    "date": "2026-12-16",
-    "bars": 26,
-    "last": 273.06,
-    "gapPct": 3.35,
-    "movePct": 1.99,
-    "dayPct": 5.41,
-    "rangePct": 3.64,
-    "rvol": 1.24,
-    "turnoverCr": 131.7,
-    "sym": "TXN",
-    "score": 6.62
    }
   ],
   "count": 122
