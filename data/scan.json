@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T11:35:38+00:00",
+ "at": "2026-12-18T14:24:11+00:00",
  "IN": {
   "date": "2026-12-18",
   "top": [
@@ -128,10 +128,10 @@
     "movePct": -3.29,
     "dayPct": -3.06,
     "rangePct": 4.32,
-    "rvol": 2.63,
-    "turnoverCr": 39.5,
+    "rvol": 2.66,
+    "turnoverCr": 39.9,
     "sym": "ACC",
-    "score": 9.26
+    "score": 9.36
    },
    {
     "date": "2026-12-18",
@@ -233,15 +233,15 @@
    {
     "date": "2026-12-17",
     "bars": 26,
-    "last": 137.97,
+    "last": 137.95,
     "gapPct": 7.34,
-    "movePct": 4.45,
-    "dayPct": 12.12,
+    "movePct": 4.44,
+    "dayPct": 12.1,
     "rangePct": 5.24,
-    "rvol": 2.09,
-    "turnoverCr": 9943.6,
+    "rvol": 1.86,
+    "turnoverCr": 8420.0,
     "sym": "NVDA",
-    "score": 24.64
+    "score": 21.91
    },
    {
     "date": "2026-12-17",
@@ -259,28 +259,28 @@
    {
     "date": "2026-12-17",
     "bars": 26,
-    "last": 507.27,
-    "gapPct": 4.23,
-    "movePct": 7.22,
-    "dayPct": 11.76,
-    "rangePct": 7.93,
-    "rvol": 1.43,
-    "turnoverCr": 1552.3,
-    "sym": "AMD",
-    "score": 16.37
+    "last": 166.62,
+    "gapPct": -6.44,
+    "movePct": 5.84,
+    "dayPct": -0.97,
+    "rangePct": 7.46,
+    "rvol": 1.31,
+    "turnoverCr": 240.8,
+    "sym": "SHOP",
+    "score": 16.09
    },
    {
     "date": "2026-12-17",
     "bars": 26,
     "last": 176.76,
-    "gapPct": 3.6,
+    "gapPct": 3.58,
     "movePct": 7.23,
-    "dayPct": 11.09,
+    "dayPct": 11.07,
     "rangePct": 7.44,
     "rvol": 1.4,
     "turnoverCr": 460.4,
     "sym": "MRVL",
-    "score": 15.16
+    "score": 15.13
    },
    {
     "date": "2026-12-17",
@@ -294,6 +294,19 @@
     "turnoverCr": 159.6,
     "sym": "HOOD",
     "score": 15.1
+   },
+   {
+    "date": "2026-12-17",
+    "bars": 26,
+    "last": 507.27,
+    "gapPct": 4.23,
+    "movePct": 7.22,
+    "dayPct": 11.76,
+    "rangePct": 7.93,
+    "rvol": 1.17,
+    "turnoverCr": 1277.7,
+    "sym": "AMD",
+    "score": 13.4
    },
    {
     "date": "2026-12-17",
@@ -324,15 +337,15 @@
    {
     "date": "2026-12-17",
     "bars": 26,
-    "last": 58.59,
-    "gapPct": 2.69,
-    "movePct": 6.59,
-    "dayPct": 9.45,
+    "last": 58.6,
+    "gapPct": 3.9,
+    "movePct": 5.36,
+    "dayPct": 9.47,
     "rangePct": 7.22,
     "rvol": 1.15,
-    "turnoverCr": 499.0,
+    "turnoverCr": 498.9,
     "sym": "INTC",
-    "score": 10.67
+    "score": 10.65
    },
    {
     "date": "2026-12-17",
@@ -385,19 +398,6 @@
     "turnoverCr": 4336.6,
     "sym": "MU",
     "score": 9.88
-   },
-   {
-    "date": "2026-12-17",
-    "bars": 26,
-    "last": 168.14,
-    "gapPct": 3.16,
-    "movePct": 3.78,
-    "dayPct": 7.06,
-    "rangePct": 4.48,
-    "rvol": 1.38,
-    "turnoverCr": 144.0,
-    "sym": "QCOM",
-    "score": 9.58
    }
   ],
   "count": 122
