@@ -1,6 +1,6 @@
 {
  "mode": "intraday",
- "at": "2026-12-22T10:49:57.414156+00:00",
+ "at": "2026-12-22T12:56:54.970538+00:00",
  "ok": {
   "RELIANCE": 1051,
   "TCS": 1051,
@@ -26,7 +26,6 @@
   "POWERGRID": 1051,
   "TMPV": 1050,
   "TMCV": 1051,
-  "TATASTEEL": 1051,
   "ADANIENT": 1050,
   "ADANIPORTS": 1051,
   "ASIANPAINT": 1051,
@@ -363,6 +362,7 @@
   "LMT": 1106
  },
  "failed": {
+  "TATASTEEL": "no rows",
   "ICICIPRULI": "no rows",
   "GUJGASLTD": "no rows",
   "BERGEPAICA": "no rows",

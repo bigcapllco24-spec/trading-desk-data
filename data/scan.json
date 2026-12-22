@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T10:50:29+00:00",
+ "at": "2026-12-22T12:57:22+00:00",
  "IN": {
   "date": "2026-12-22",
   "top": [
@@ -50,10 +50,10 @@
     "movePct": -2.85,
     "dayPct": -3.68,
     "rangePct": 4.03,
-    "rvol": 3.51,
+    "rvol": 3.55,
     "turnoverCr": 52.3,
     "sym": "ATGL",
-    "score": 13.02
+    "score": 13.17
    },
    {
     "date": "2026-12-22",
@@ -212,10 +212,10 @@
     "movePct": -8.23,
     "dayPct": -2.9,
     "rangePct": 17.23,
-    "rvol": 1.54,
+    "rvol": 1.6,
     "turnoverCr": 14.9,
     "sym": "SMR",
-    "score": 21.62
+    "score": 22.46
    },
    {
     "date": "2026-12-21",
@@ -225,10 +225,10 @@
     "movePct": -4.16,
     "dayPct": -0.05,
     "rangePct": 12.45,
-    "rvol": 1.95,
+    "rvol": 1.79,
     "turnoverCr": 34.1,
     "sym": "OKLO",
-    "score": 16.5
+    "score": 15.14
    },
    {
     "date": "2026-12-21",
@@ -342,10 +342,10 @@
     "movePct": -1.55,
     "dayPct": -4.43,
     "rangePct": 10.26,
-    "rvol": 1.7,
-    "turnoverCr": 3107.2,
+    "rvol": 1.67,
+    "turnoverCr": 3107.1,
     "sym": "ANT",
-    "score": 7.62
+    "score": 7.48
    },
    {
     "date": "2026-12-21",
@@ -381,23 +381,23 @@
     "movePct": -1.48,
     "dayPct": 2.66,
     "rangePct": 2.85,
-    "rvol": 1.11,
+    "rvol": 1.09,
     "turnoverCr": 861.5,
     "sym": "GOOGL",
-    "score": 6.3
+    "score": 6.19
    },
    {
     "date": "2026-12-21",
     "bars": 26,
     "last": 78.57,
-    "gapPct": 2.44,
+    "gapPct": 2.45,
     "movePct": -3.52,
-    "dayPct": -1.17,
+    "dayPct": -1.16,
     "rangePct": 4.19,
     "rvol": 0.89,
     "turnoverCr": 122.0,
     "sym": "NOW",
-    "score": 5.3
+    "score": 5.31
    }
   ],
   "count": 122
