@@ -1,6 +1,6 @@
 {
  "mode": "intraday",
- "at": "2026-12-22T15:17:20.650495+00:00",
+ "at": "2026-12-22T17:16:25.954391+00:00",
  "ok": {
   "RELIANCE": 1051,
   "TCS": 1051,
@@ -21,6 +21,7 @@
   "M&M": 1051,
   "NTPC": 1050,
   "TITAN": 1051,
+  "ULTRACEMCO": 1051,
   "ONGC": 1051,
   "POWERGRID": 1051,
   "TMPV": 1050,
@@ -279,7 +280,7 @@
   "PANW": 1103,
   "SPY": 1103,
   "QQQ": 1103,
-  "ANT": 556,
+  "ANT": 564,
   "SPCX": 1103,
   "IBM": 1103,
   "CSCO": 1103,
@@ -362,7 +363,6 @@
   "LMT": 1103
  },
  "failed": {
-  "ULTRACEMCO": "no rows",
   "ICICIPRULI": "no rows",
   "GUJGASLTD": "no rows",
   "BERGEPAICA": "no rows",
