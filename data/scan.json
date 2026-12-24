@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T10:57:36+00:00",
+ "at": "2026-12-24T12:45:51+00:00",
  "IN": {
   "date": "2026-12-24",
   "top": [
@@ -63,7 +63,7 @@
     "movePct": 3.27,
     "dayPct": 3.04,
     "rangePct": 4.73,
-    "rvol": 6.06,
+    "rvol": 6.27,
     "turnoverCr": 9.1,
     "sym": "BLUEDART",
     "score": 17.5
@@ -208,14 +208,14 @@
     "date": "2026-12-23",
     "bars": 26,
     "last": 152.9,
-    "gapPct": 2.18,
+    "gapPct": 2.17,
     "movePct": 8.82,
-    "dayPct": 11.19,
+    "dayPct": 11.18,
     "rangePct": 8.99,
-    "rvol": 0.97,
+    "rvol": 1.0,
     "turnoverCr": 2083.7,
     "sym": "ANT",
-    "score": 10.67
+    "score": 10.99
    },
    {
     "date": "2026-12-23",
@@ -229,19 +229,6 @@
     "turnoverCr": 7.6,
     "sym": "CLSK",
     "score": 7.59
-   },
-   {
-    "date": "2026-12-23",
-    "bars": 26,
-    "last": 349.83,
-    "gapPct": -2.21,
-    "movePct": 3.03,
-    "dayPct": 0.76,
-    "rangePct": 3.36,
-    "rvol": 1.09,
-    "turnoverCr": 478.5,
-    "sym": "TSM",
-    "score": 5.71
    },
    {
     "date": "2026-12-23",
@@ -272,53 +259,53 @@
    {
     "date": "2026-12-23",
     "bars": 26,
-    "last": 27.4,
-    "gapPct": -0.42,
-    "movePct": 5.96,
-    "dayPct": 5.51,
-    "rangePct": 6.75,
-    "rvol": 0.78,
-    "turnoverCr": 54.4,
-    "sym": "SMCI",
-    "score": 4.98
-   },
-   {
-    "date": "2026-12-23",
-    "bars": 26,
     "last": 2.88,
     "gapPct": 0.0,
     "movePct": 5.88,
     "dayPct": 5.88,
     "rangePct": 9.06,
-    "rvol": 0.81,
+    "rvol": 0.84,
     "turnoverCr": 7.4,
     "sym": "SMR",
-    "score": 4.76
+    "score": 4.94
    },
    {
     "date": "2026-12-23",
     "bars": 26,
-    "last": 57.94,
-    "gapPct": -2.15,
-    "movePct": 4.12,
-    "dayPct": 1.88,
-    "rangePct": 5.46,
-    "rvol": 0.72,
-    "turnoverCr": 304.2,
-    "sym": "INTC",
-    "score": 4.51
+    "last": 349.83,
+    "gapPct": -2.21,
+    "movePct": 3.03,
+    "dayPct": 0.76,
+    "rangePct": 3.36,
+    "rvol": 0.94,
+    "turnoverCr": 409.5,
+    "sym": "TSM",
+    "score": 4.93
    },
    {
     "date": "2026-12-23",
     "bars": 26,
-    "last": 140.72,
-    "gapPct": -0.74,
-    "movePct": 5.09,
-    "dayPct": 4.31,
-    "rangePct": 5.64,
-    "rvol": 0.75,
-    "turnoverCr": 3171.4,
-    "sym": "NVDA",
+    "last": 27.4,
+    "gapPct": -0.31,
+    "movePct": 5.83,
+    "dayPct": 5.51,
+    "rangePct": 6.75,
+    "rvol": 0.78,
+    "turnoverCr": 54.4,
+    "sym": "SMCI",
+    "score": 4.79
+   },
+   {
+    "date": "2026-12-23",
+    "bars": 26,
+    "last": 360.7,
+    "gapPct": -1.93,
+    "movePct": 5.48,
+    "dayPct": 3.45,
+    "rangePct": 6.07,
+    "rvol": 0.59,
+    "turnoverCr": 130.4,
+    "sym": "DELL",
     "score": 4.37
    },
    {
@@ -337,15 +324,15 @@
    {
     "date": "2026-12-23",
     "bars": 26,
-    "last": 360.7,
-    "gapPct": -1.93,
-    "movePct": 5.48,
-    "dayPct": 3.45,
-    "rangePct": 6.07,
-    "rvol": 0.57,
-    "turnoverCr": 130.4,
-    "sym": "DELL",
-    "score": 4.22
+    "last": 140.72,
+    "gapPct": -0.74,
+    "movePct": 5.09,
+    "dayPct": 4.31,
+    "rangePct": 5.64,
+    "rvol": 0.73,
+    "turnoverCr": 3171.4,
+    "sym": "NVDA",
+    "score": 4.26
    },
    {
     "date": "2026-12-23",
@@ -363,6 +350,32 @@
    {
     "date": "2026-12-23",
     "bars": 26,
+    "last": 57.94,
+    "gapPct": -1.64,
+    "movePct": 3.58,
+    "dayPct": 1.88,
+    "rangePct": 5.46,
+    "rvol": 0.72,
+    "turnoverCr": 304.2,
+    "sym": "INTC",
+    "score": 3.76
+   },
+   {
+    "date": "2026-12-23",
+    "bars": 26,
+    "last": 49.95,
+    "gapPct": -0.76,
+    "movePct": 3.72,
+    "dayPct": 2.93,
+    "rangePct": 4.42,
+    "rvol": 0.82,
+    "turnoverCr": 42.6,
+    "sym": "HPE",
+    "score": 3.67
+   },
+   {
+    "date": "2026-12-23",
+    "bars": 26,
     "last": 9.47,
     "gapPct": -2.42,
     "movePct": -2.07,
@@ -376,28 +389,15 @@
    {
     "date": "2026-12-23",
     "bars": 26,
-    "last": 49.95,
-    "gapPct": -0.76,
-    "movePct": 3.72,
-    "dayPct": 2.93,
-    "rangePct": 4.42,
-    "rvol": 0.79,
-    "turnoverCr": 42.6,
-    "sym": "HPE",
-    "score": 3.54
-   },
-   {
-    "date": "2026-12-23",
-    "bars": 26,
     "last": 164.52,
-    "gapPct": -2.15,
-    "movePct": 4.12,
+    "gapPct": -2.2,
+    "movePct": 4.17,
     "dayPct": 1.88,
     "rangePct": 4.93,
     "rvol": 0.55,
     "turnoverCr": 156.7,
     "sym": "MRVL",
-    "score": 3.45
+    "score": 3.5
    }
   ],
   "count": 122
