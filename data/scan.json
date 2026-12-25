@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T01:30:42+00:00",
+ "at": "2026-12-25T11:08:42+00:00",
  "IN": {
   "date": "2026-12-24",
   "top": [
@@ -63,7 +63,7 @@
     "movePct": 3.27,
     "dayPct": 3.04,
     "rangePct": 4.73,
-    "rvol": 6.06,
+    "rvol": 6.27,
     "turnoverCr": 9.1,
     "sym": "BLUEDART",
     "score": 17.5
@@ -238,10 +238,10 @@
     "movePct": 8.19,
     "dayPct": 5.56,
     "rangePct": 10.75,
-    "rvol": 0.98,
+    "rvol": 1.04,
     "turnoverCr": 5.4,
     "sym": "SMR",
-    "score": 10.41
+    "score": 11.04
    },
    {
     "date": "2026-12-24",
@@ -255,32 +255,6 @@
     "turnoverCr": 5.3,
     "sym": "CLSK",
     "score": 6.93
-   },
-   {
-    "date": "2026-12-24",
-    "bars": 14,
-    "last": 20.86,
-    "gapPct": -1.71,
-    "movePct": 3.68,
-    "dayPct": 1.91,
-    "rangePct": 5.53,
-    "rvol": 1.21,
-    "turnoverCr": 12.4,
-    "sym": "OKLO",
-    "score": 6.52
-   },
-   {
-    "date": "2026-12-24",
-    "bars": 14,
-    "last": 393.37,
-    "gapPct": 1.28,
-    "movePct": -1.41,
-    "dayPct": -0.15,
-    "rangePct": 1.63,
-    "rvol": 2.05,
-    "turnoverCr": 1648.3,
-    "sym": "TSLA",
-    "score": 5.51
    },
    {
     "date": "2026-12-24",
@@ -311,41 +285,28 @@
    {
     "date": "2026-12-24",
     "bars": 14,
+    "last": 20.86,
+    "gapPct": -1.71,
+    "movePct": 3.68,
+    "dayPct": 1.91,
+    "rangePct": 5.53,
+    "rvol": 0.73,
+    "turnoverCr": 7.5,
+    "sym": "OKLO",
+    "score": 3.93
+   },
+   {
+    "date": "2026-12-24",
+    "bars": 14,
     "last": 157.14,
     "gapPct": 1.31,
     "movePct": 1.45,
     "dayPct": 2.77,
     "rangePct": 4.76,
-    "rvol": 1.4,
-    "turnoverCr": 1953.1,
+    "rvol": 1.12,
+    "turnoverCr": 1566.9,
     "sym": "ANT",
-    "score": 3.86
-   },
-   {
-    "date": "2026-12-24",
-    "bars": 14,
-    "last": 368.95,
-    "gapPct": -0.58,
-    "movePct": 2.89,
-    "dayPct": 2.29,
-    "rangePct": 4.24,
-    "rvol": 0.99,
-    "turnoverCr": 149.8,
-    "sym": "DELL",
-    "score": 3.44
-   },
-   {
-    "date": "2026-12-24",
-    "bars": 14,
-    "last": 51.07,
-    "gapPct": 0.44,
-    "movePct": 1.79,
-    "dayPct": 2.24,
-    "rangePct": 2.99,
-    "rvol": 1.48,
-    "turnoverCr": 40.1,
-    "sym": "HPE",
-    "score": 3.3
+    "score": 3.09
    },
    {
     "date": "2026-12-24",
@@ -376,19 +337,6 @@
    {
     "date": "2026-12-24",
     "bars": 14,
-    "last": 80.16,
-    "gapPct": 0.55,
-    "movePct": 2.11,
-    "dayPct": 2.68,
-    "rangePct": 2.23,
-    "rvol": 1.05,
-    "turnoverCr": 74.1,
-    "sym": "NOW",
-    "score": 2.79
-   },
-   {
-    "date": "2026-12-24",
-    "bars": 14,
     "last": 4.9,
     "gapPct": 1.47,
     "movePct": 1.45,
@@ -398,6 +346,58 @@
     "turnoverCr": 8.1,
     "sym": "MARA",
     "score": 2.74
+   },
+   {
+    "date": "2026-12-24",
+    "bars": 14,
+    "last": 15.34,
+    "gapPct": 0.53,
+    "movePct": 1.59,
+    "dayPct": 2.13,
+    "rangePct": 3.06,
+    "rvol": 1.23,
+    "turnoverCr": 8.7,
+    "sym": "TTD",
+    "score": 2.61
+   },
+   {
+    "date": "2026-12-24",
+    "bars": 14,
+    "last": 9.18,
+    "gapPct": -0.67,
+    "movePct": 3.03,
+    "dayPct": 2.34,
+    "rangePct": 6.23,
+    "rvol": 0.69,
+    "turnoverCr": 6.6,
+    "sym": "QBTS",
+    "score": 2.55
+   },
+   {
+    "date": "2026-12-24",
+    "bars": 14,
+    "last": 167.06,
+    "gapPct": 0.37,
+    "movePct": 2.22,
+    "dayPct": 2.6,
+    "rangePct": 2.84,
+    "rvol": 0.93,
+    "turnoverCr": 10.7,
+    "sym": "WDAY",
+    "score": 2.41
+   },
+   {
+    "date": "2026-12-24",
+    "bars": 14,
+    "last": 368.95,
+    "gapPct": -0.58,
+    "movePct": 2.89,
+    "dayPct": 2.29,
+    "rangePct": 4.24,
+    "rvol": 0.61,
+    "turnoverCr": 87.7,
+    "sym": "DELL",
+    "score": 2.12
    }
   ],
   "count": 122
