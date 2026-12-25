@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T11:08:42+00:00",
+ "at": "2026-12-25T12:34:32+00:00",
  "IN": {
   "date": "2026-12-24",
   "top": [
@@ -63,7 +63,7 @@
     "movePct": 3.27,
     "dayPct": 3.04,
     "rangePct": 4.73,
-    "rvol": 6.27,
+    "rvol": 6.06,
     "turnoverCr": 9.1,
     "sym": "BLUEDART",
     "score": 17.5
@@ -238,10 +238,10 @@
     "movePct": 8.19,
     "dayPct": 5.56,
     "rangePct": 10.75,
-    "rvol": 1.04,
+    "rvol": 0.98,
     "turnoverCr": 5.4,
     "sym": "SMR",
-    "score": 11.04
+    "score": 10.41
    },
    {
     "date": "2026-12-24",
@@ -337,6 +337,19 @@
    {
     "date": "2026-12-24",
     "bars": 14,
+    "last": 80.16,
+    "gapPct": 0.55,
+    "movePct": 2.11,
+    "dayPct": 2.68,
+    "rangePct": 2.23,
+    "rvol": 1.04,
+    "turnoverCr": 73.1,
+    "sym": "NOW",
+    "score": 2.77
+   },
+   {
+    "date": "2026-12-24",
+    "bars": 14,
     "last": 4.9,
     "gapPct": 1.47,
     "movePct": 1.45,
@@ -385,19 +398,6 @@
     "turnoverCr": 10.7,
     "sym": "WDAY",
     "score": 2.41
-   },
-   {
-    "date": "2026-12-24",
-    "bars": 14,
-    "last": 368.95,
-    "gapPct": -0.58,
-    "movePct": 2.89,
-    "dayPct": 2.29,
-    "rangePct": 4.24,
-    "rvol": 0.61,
-    "turnoverCr": 87.7,
-    "sym": "DELL",
-    "score": 2.12
    }
   ],
   "count": 122
