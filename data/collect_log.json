@@ -1,6 +1,6 @@
 {
  "mode": "intraday",
- "at": "2026-12-28T14:47:19.750625+00:00",
+ "at": "2026-12-28T18:10:12.247210+00:00",
  "ok": {
   "RELIANCE": 1026,
   "TCS": 1026,
@@ -15,8 +15,7 @@
   "KOTAKBANK": 1026,
   "AXISBANK": 1026,
   "BAJFINANCE": 1026,
-  "HCLTECH": 1026,
-  "MARUTI": 1026,
+  "SUNPHARMA": 1026,
   "M&M": 1026,
   "NTPC": 1025,
   "TITAN": 1026,
@@ -279,7 +278,7 @@
   "PANW": 1065,
   "SPY": 1065,
   "QQQ": 1065,
-  "ANT": 620,
+  "ANT": 633,
   "SPCX": 1065,
   "IBM": 1065,
   "CSCO": 1065,
@@ -362,7 +361,8 @@
   "LMT": 1065
  },
  "failed": {
-  "SUNPHARMA": "no rows",
+  "HCLTECH": "no rows",
+  "MARUTI": "no rows",
   "ICICIPRULI": "no rows",
   "GUJGASLTD": "no rows",
   "BERGEPAICA": "no rows",
