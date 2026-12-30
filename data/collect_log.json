@@ -1,6 +1,6 @@
 {
  "mode": "intraday",
- "at": "2026-12-29T21:51:12.660068+00:00",
+ "at": "2026-12-30T02:00:13.250255+00:00",
  "ok": {
   "RELIANCE": 1026,
   "TCS": 1026,
@@ -20,6 +20,7 @@
   "MARUTI": 1026,
   "M&M": 1026,
   "NTPC": 1025,
+  "TITAN": 1026,
   "ULTRACEMCO": 1026,
   "ONGC": 1026,
   "POWERGRID": 1026,
@@ -362,7 +363,6 @@
   "LMT": 1068
  },
  "failed": {
-  "TITAN": "no rows",
   "ICICIPRULI": "no rows",
   "GUJGASLTD": "no rows",
   "BERGEPAICA": "no rows",
